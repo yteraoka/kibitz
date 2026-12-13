@@ -8,7 +8,7 @@ Terraform は [deploy/terraform/gcp](../deploy/terraform/gcp) にある。
 | 必要なもの | 備考 |
 | --- | --- |
 | Google Cloud プロジェクト | 課金有効。Firestore のロケーションは後から変更できない |
-| `gcloud` / `terraform` / `docker` | Terraform は [mise](https://mise.jdx.dev) で固定してある。リポジトリのルートで `mise install` を実行すると `mise.toml` に書かれた 1.16.3 が入る |
+| `gcloud` / `terraform` / `docker` | Terraform は [mise](https://mise.jdx.dev) で固定してある。リポジトリのルートで `mise install` を実行すると `mise.toml` に書かれたバージョン (Go も含む) が入る |
 | GitHub App を作成できる権限 | 組織の Owner、または App の作成権限 |
 | モデルが使える状態 | 既定は Vertex AI の Gemini。**Anthropic のモデルは Vertex では利用申請が必要**なので、申請を通していない場合は Gemini か、API キーで使えるプロバイダ (GLM など) を選ぶ。下の「モデルの選び方」を参照 |
 

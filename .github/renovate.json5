@@ -28,13 +28,22 @@
 
   packageRules: [
     {
-      // go.mod's `go` directive and the golang image the Dockerfiles build
-      // with are one decision written down in four places. A pull request
-      // that moves only some of them leaves the build and CI disagreeing
-      // about the language version.
+      // go.mod's `go` directive, mise.toml and the golang image the
+      // Dockerfiles build with are one decision written down in several
+      // places. A pull request that moves only some of them leaves local
+      // builds, the images and CI disagreeing about the toolchain.
       groupName: 'Go toolchain',
-      matchManagers: ['gomod', 'dockerfile'],
+      matchManagers: ['gomod', 'dockerfile', 'mise'],
       matchDepNames: ['go', 'golang'],
+    },
+    {
+      // The `go` directive names an exact patch release. Without `bump`,
+      // Renovate treats it as a minimum and leaves it alone while newer
+      // patches satisfy it, so the directive would fall behind mise.toml and
+      // the Dockerfiles.
+      matchManagers: ['gomod'],
+      matchDepTypes: ['golang'],
+      rangeStrategy: 'bump',
     },
     {
       // The otel modules ship as one release train: the API, the SDK and the

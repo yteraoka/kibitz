@@ -89,7 +89,9 @@ GCP / AWS のどちらでも、また GitHub / GitLab / Azure DevOps のどれ�
 ## 開発
 
 ツールのバージョンは [mise](https://mise.jdx.dev) で固定している
-(Go は go.mod、golangci-lint は Makefile が持つので、mise が持つのは Terraform だけ)。
+(mise が持つのは Go と Terraform。Go のバージョンは go.mod の `go` ディレクティブと
+Dockerfile の `golang` イメージにも同じものを書いてあり、Renovate がまとめて更新する。
+golangci-lint は Makefile が持つ)。
 
 ```bash
 mise install       # mise.toml に書かれたバージョンを入れる

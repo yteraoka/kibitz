@@ -1,11 +1,15 @@
 module github.com/yteraoka/kibitz
 
-// The patch version is deliberately left off. actions/setup-go installs
-// exactly what this directive says, so pinning a patch here pins CI to a
-// toolchain that stops receiving security fixes, and govulncheck then reports
-// every standard library fix released since. Without a patch, CI and the
-// golang:1.27 image the Dockerfiles build with both track the latest one.
-go 1.27
+// The toolchain is pinned to an exact patch release, and the same version is
+// written in mise.toml (local development) and in the golang image the
+// Dockerfiles build with. actions/setup-go installs exactly what this
+// directive says, so CI runs the same toolchain as everything else.
+//
+// A pinned patch stops receiving security fixes on its own, and govulncheck
+// reports every standard library fix released since. Renovate's "Go
+// toolchain" group moves all of these places in one pull request; take it
+// promptly when a new patch release comes out.
+go 1.27.5
 
 require (
 	cloud.google.com/go/firestore v1.29.2
@@ -18,7 +22,7 @@ require (
 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.46.0
 	go.opentelemetry.io/otel/sdk v1.47.0
 	go.opentelemetry.io/otel/trace v1.47.0
-	golang.org/x/net v0.62.0
+	golang.org/x/net v0.64.0
 	golang.org/x/oauth2 v0.38.0
 	google.golang.org/adk/v2 v2.7.1
 	google.golang.org/api v0.315.0
@@ -62,10 +66,10 @@ require (
 	go.opentelemetry.io/otel/log v1.47.0 // indirect
 	go.opentelemetry.io/otel/metric v1.47.0 // indirect
 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
-	golang.org/x/crypto v0.58.0 // indirect
+	golang.org/x/crypto v0.60.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/sys v0.49.0 // indirect
-	golang.org/x/text v0.43.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
 	google.golang.org/genproto v0.0.0-20261012220534-4341edf3f941 // indirect
 	google.golang.org/genproto/googleapis/api v0.0.0-20261012220534-4341edf3f941 // indirect

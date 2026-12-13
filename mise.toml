@@ -2,8 +2,10 @@
 #
 #   mise install
 #
-# Only Terraform is managed here. Go is pinned by go.mod and golangci-lint by
-# the Makefile, and having two mechanisms disagree about a version is worse
-# than having two mechanisms.
+# Go is pinned here and in go.mod's `go` directive (which CI installs from),
+# and in the golang image the Dockerfiles build with. All of them must name
+# the same version; Renovate's "Go toolchain" group moves them together.
+# golangci-lint stays pinned by the Makefile.
 [tools]
+go = "1.27.5"
 terraform = "1.17.2"
