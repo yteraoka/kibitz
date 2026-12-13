@@ -35,6 +35,10 @@ type scriptedModel struct {
 
 func (m *scriptedModel) Name() string { return "gemini-test" }
 
+// Capabilities reports no optional capabilities: the agent sets no output
+// schema, so none of them change what ADK sends.
+func (m *scriptedModel) Capabilities() model.Capabilities { return model.Capabilities{} }
+
 func (m *scriptedModel) GenerateContent(_ context.Context, req *model.LLMRequest, _ bool) iter.Seq2[*model.LLMResponse, error] {
 	return func(yield func(*model.LLMResponse, error) bool) {
 		m.mu.Lock()
