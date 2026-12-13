@@ -11,7 +11,7 @@
 # reading and writing one bucket prefix. That is what makes running a
 # stranger's test suite safe: a test that reaches the metadata server gets a
 # token good for nothing.
-FROM golang:1.27 AS build
+FROM golang:1.27.5 AS build
 
 WORKDIR /src
 COPY go.mod go.sum ./
@@ -25,7 +25,7 @@ RUN CGO_ENABLED=0 go build -trimpath \
 
 # The toolchain image, not a distroless one: the point of this container is to
 # run `go build` and `go test` on somebody else's code.
-FROM golang:1.27
+FROM golang:1.27.5
 
 COPY --from=build /out/kibitz-runner /usr/local/bin/kibitz-runner
 
