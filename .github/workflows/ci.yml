@@ -15,7 +15,7 @@ permissions:
 
 env:
   GOLANGCI_LINT_VERSION: v2.16.0
-  GOVULNCHECK_VERSION: v1.10.0
+  GOVULNCHECK_VERSION: v1.11.0
 
 jobs:
   test:
