@@ -2,10 +2,11 @@
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
 
   extends: [
+    // Actions are pinned by .github/workflows/actions.lock rather than by SHAs
+    // in the workflows, so helpers:pinGitHubActionDigests is deliberately not
+    // here: it would put the SHAs back. Renovate regenerates the lockfile
+    // itself when it bumps an action.
     'config:recommended',
-    // Any action added later without a SHA gets pinned to one, so the pinning
-    // in .github/workflows does not decay as the workflows grow.
-    'helpers:pinGitHubActionDigests',
     // The repository writes conventional commits; Renovate should too.
     ':semanticCommits',
   ],
